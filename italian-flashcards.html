@@ -1597,8 +1597,17 @@ lrSpeakSlow.addEventListener("click", function(){ if(lookupCurrent && lookupCurr
 
 showHome();
 
-// Quietly let John know the app was opened (logged server-side; no UI here).
-try { fetch(LOOKUP_API + "/it-open", { keepalive: true }).catch(function(){}); } catch(e){}
+// Quietly log that the app was opened (server-side; no UI here). John can mark
+// his own devices by opening the app once with ?me=1 - that device then always
+// reports as "john", so his checks are kept separate from hers.
+try {
+  var _itWho = "her";
+  try {
+    if(/[?&]me=1\b/.test(location.search) || location.hash === "#me"){ localStorage.setItem("itTrackerMe", "1"); }
+    if(localStorage.getItem("itTrackerMe") === "1"){ _itWho = "john"; }
+  } catch(e){}
+  fetch(LOOKUP_API + "/it-open?who=" + _itWho, { keepalive: true }).catch(function(){});
+} catch(e){}
 </script>
 </body>
 </html>
