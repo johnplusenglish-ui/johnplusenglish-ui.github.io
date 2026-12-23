@@ -995,7 +995,102 @@ header{background:#fff;margin:-28px 0 26px;padding:14px 0;border-bottom:0!import
 .ex .lk.ok{font-size:19px!important}
 
 </style>
-<style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:cubic-bezier(.2,.7,.3,1)}@supports (view-transition-name:none){.panel.show{animation:none!important}}@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style><style>.social a.kofi{background:#FFD95A!important;border-color:#F2C230!important;color:#3A2C00!important;font-weight:700!important;box-shadow:0 8px 18px -10px rgba(200,150,0,.75)!important}.social a.kofi:hover{background:#FFCF33!important;border-color:#E0AE14!important;color:#2A1F00!important}.social a.kofi svg{stroke:#3A2C00!important}</style></head>
+<style>@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:cubic-bezier(.2,.7,.3,1)}@supports (view-transition-name:none){.panel.show{animation:none!important}}@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style><style>
+/* ===== refine (2026-12-23): same layout, clearer on phones and on a classroom screen ===== */
+:root{
+  --ink:#1B1F2A; --ink-soft:#535967;
+  --q:clamp(21px,min(1.9vw,3.4vh),40px);          /* the question */
+  --a:clamp(20px,min(1.65vw,2.9vh),34px);         /* the answers */
+  --t:clamp(16px,min(1.2vw,2.1vh),24px);          /* explanations */
+  --s:clamp(14px,min(.95vw,1.7vh),19px);          /* labels */
+}
+.wrap{max-width:clamp(680px,54vw,1120px)!important}
+
+/* labels: nothing under 14px, darker grey */
+.brand{font-size:clamp(17px,1.15vw,23px)!important}
+.meta,.scores,.frame,.lvl,.chip{font-size:var(--s)!important}
+.meta{margin-bottom:14px}
+.frame{font-weight:500!important}
+.lvl{padding:.35em .7em!important}
+.chip{min-height:44px;padding:0 1.1em!important}
+.bar{height:6px!important;margin-bottom:14px!important}
+.bar i{background:var(--accent)!important}
+.streak{border-radius:9px!important}
+
+/* a text message already shows who sent it: no second label, the level sits in that same row */
+.card:has(.chat) .frame{display:none}
+.card:has(.chat) .cardtop{padding:0;position:absolute;z-index:2;margin:0;top:calc(var(--pad) + 9px);height:var(--row);display:flex;align-items:center;right:calc(var(--pad) + 14px);font-size:var(--s)}
+.card{--pad:clamp(24px,1.7vw,36px);--row:max(56px,calc(var(--s)*3.9));padding:var(--pad)!important}
+#stage .who{height:var(--row);box-sizing:border-box;padding-top:0!important;padding-bottom:0!important;font-size:calc(var(--s)*1.15)!important}
+#stage .who::after{font-size:var(--s)}
+#stage .time,#stage .em-n span,#stage .em-t,#stage .ps-n span,#stage .ps-a,#stage .rv-r,#stage .rv-f{font-size:var(--s)!important}
+#stage .em-n b,#stage .ps-n b{font-size:calc(var(--s)*1.1)}
+#stage .em-s,#stage .rv-p{font-size:calc(var(--q)*.92)}
+#stage .sg-h{font-size:var(--s)}
+
+/* the question: the biggest thing on the screen */
+#stage .sent{font-size:var(--q)!important;line-height:1.5!important}
+#stage .np .sent{font-size:calc(var(--q)*1.2)!important;line-height:1.3!important}
+#stage .bubble{max-width:92%!important;padding:.6em 1em .5em!important}
+#stage .blank.empty{border-bottom-width:3px!important}
+#stage .chat .blank.empty,#stage .em .blank.empty,#stage .ps .blank.empty,#stage .rv .blank.empty,#stage .oh .blank.empty{border-bottom-color:var(--accent)!important}
+
+/* the answers: equal boxes, big words, numbers that match the keys and never look like an answer */
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(10px,.8vw,16px)!important;margin-top:clamp(16px,1.3vw,26px)!important}
+.tile{min-height:calc(var(--a)*2.9)!important;font-size:var(--a)!important;font-weight:600!important;border:1.5px solid #D3D8E3!important;padding:0 1em!important}
+.tile .k{width:1.5em;height:1.5em;background:#EEF0F5!important;color:#535967!important;font-size:var(--s)!important;font-family:Inter,sans-serif;font-weight:600;line-height:1}
+.tile .k::before{content:none}
+.tile small{font-size:max(14px,.62em)!important;font-weight:500!important;white-space:nowrap}
+.tile .zt{font-size:1.25em}
+.tile small{margin-left:.6em!important}
+.tile::after{width:1.15em;height:1.15em}
+.tile.right{border:2.5px solid transparent!important}
+.tile.wrong{border:2px solid #D9483F!important}
+.tile.dim,.tile.gone{opacity:.55!important}
+
+/* the explanation */
+.verdict{font-size:var(--t)!important}
+.ex .top{padding:1.1em 1.25em!important}
+.ex .lk.ok{font-size:calc(var(--t)*1.25)!important}
+.ex .mean,.ex .r{font-size:var(--t)!important;line-height:1.5!important}
+.ex .lk{font-size:var(--t)!important}
+.ex .nh{font-size:var(--s)!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+.ex .you{font-size:max(13px,calc(var(--s)*.9))!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+.clue{font-size:var(--t)!important}
+.hint-btn{min-height:48px;font-size:var(--t)!important;padding:0 1.5em!important}
+.hint-btn.next-btn{min-width:8.5em;min-height:calc(var(--t)*3)}
+.keys,.keys kbd{font-size:var(--s)!important}
+.keys{color:var(--ink-soft)!important}
+
+@media (max-width:620px){
+  body{padding-top:28px!important;padding-left:12px!important;padding-right:12px!important}
+  header{padding:6px 0!important;margin-bottom:14px!important}
+  .bar{margin-bottom:10px!important}
+  .meta{margin-bottom:10px}
+  .card{--pad:12px;border-radius:18px!important}
+  .cardtop{padding:4px 4px 0}
+  .card:has(.chat) .cardtop{top:calc(var(--pad) + 5px);padding:0}
+  .stage{padding:4px 0 0!important}
+  #stage .chat{padding-bottom:12px!important}
+  #stage .who{margin-bottom:12px!important;padding-left:12px!important;padding-right:12px!important}
+  #stage .bubble{max-width:none!important;margin:0 12px 0 20px!important;padding:10px 14px 8px!important}
+  .tile{justify-content:center!important;padding:0 8px!important;position:relative!important;min-height:64px!important;gap:0}
+  .tile .k{display:none!important}
+  .tile::after{position:absolute;right:10px;top:50%;margin-top:-.55em;width:1.1em;height:1.1em}
+  .ex .top,.ex .nots{padding-left:14px!important;padding-right:14px!important}
+  .helprow .hint-btn:not(.next-btn){flex:1}
+}
+
+/* Next: one solid button on a white strip at the bottom edge, always in reach and never on top of the text */
+#quizPanel:has(.next-btn:not([hidden])){padding-bottom:calc(var(--t)*3 + 60px + env(safe-area-inset-bottom,0px))!important}
+.helprow:has(.next-btn:not([hidden]))::before{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--t)*3 + 28px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #DDE1EA;z-index:39}
+.helprow .next-btn:not([hidden]),.helprow .next-btn:not([hidden]):hover{position:fixed!important;z-index:40;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;width:clamp(280px,18vw,360px)!important;height:calc(var(--t)*3)!important;min-height:0!important;padding:0!important;border-radius:12px!important;font-size:calc(var(--t)*1.1)!important;background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.helprow:has(.next-btn:not([hidden])) + .keys{display:none}
+@media (max-width:620px){.helprow .next-btn:not([hidden]),.helprow .next-btn:not([hidden]):hover{width:calc(100% - 24px)!important}}
+#quizPanel .xv-eg,#quizPanel .xv-c{font-size:var(--t)!important}
+#quizPanel .xv-h{font:600 var(--s)/1.3 Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink-soft)!important}
+</style>
+<style>.social a.kofi{background:#FFD95A!important;border-color:#F2C230!important;color:#3A2C00!important;font-weight:700!important;box-shadow:0 8px 18px -10px rgba(200,150,0,.75)!important}.social a.kofi:hover{background:#FFCF33!important;border-color:#E0AE14!important;color:#2A1F00!important}.social a.kofi svg{stroke:#3A2C00!important}</style></head>
 <body>
 <div id="cfLayer"></div>
 <div class="wrap">
